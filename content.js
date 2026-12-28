@@ -108,7 +108,8 @@ window.SITE = {
       tags: ["strategy", "direction", "drawing"],
       theme: "lilac",
       images: [
-        { src: "images/rithm-cycling.gif", x: -840, y: -350, w: 420, ratio: "2320:1640", caption: "" },
+        { frames: ["images/rithm-rings-1.jpg", "images/rithm-rings-2.jpg", "images/rithm-rings-3.jpg", "images/rithm-rings-4.jpg", "images/rithm-rings-5.jpg", "images/rithm-rings-6.jpg"], every: 2,
+          x: -840, y: -350, w: 420, ratio: "2320:1640", caption: "" },
         { src: "images/rithm-cover-illos.png", cutout: true, x: -400, y: -900, w: 320, ratio: "1032:1100", caption: "" },
         { frames: ["images/rithm-zine-aaron.jpg", "images/rithm-zine-yazmeen.jpg"], every: 3.2,
           x: -1300, y: -780, w: 340, ratio: "807:1200", caption: "" },
@@ -128,7 +129,8 @@ window.SITE = {
       theme: "sky",
       images: [
         { src: "images/discern-social.jpg", x: 440, y: -300, w: 420, ratio: "1200:630", caption: "" },
-        { src: "images/discern-founders.gif", x: 40, y: -960, w: 320, ratio: "1:1", caption: "" },
+        { frames: ["images/discern-founders-1.jpg", "images/discern-founders-2.jpg", "images/discern-founders-3.jpg"], every: 2.4,
+          x: 40, y: -960, w: 320, ratio: "1:1", caption: "" },
         { src: "images/discern-studio.png", x: 900, y: -760, w: 440, ratio: "1912:1306", caption: "" }
       ]
     },
@@ -160,7 +162,9 @@ window.SITE = {
       images: [
         { frames: ["images/ideo-care-shirt.jpg", "images/ideo-care-laptop.jpg"], every: 3.4,
           x: -800, y: 40, w: 380, ratio: "4:3", caption: "" },
-        { src: "images/ideo-nj.gif", x: -380, y: 560, w: 340, ratio: "600:338", caption: "" },
+        // Five moments from a short clip, dissolving one into the next.
+        { frames: ["images/ideo-nj-1.jpg", "images/ideo-nj-2.jpg", "images/ideo-nj-3.jpg", "images/ideo-nj-4.jpg", "images/ideo-nj-5.jpg"], every: 1.5,
+          x: -380, y: 560, w: 340, ratio: "600:338", caption: "" },
         // The Just Trust: IDEO.org work, from Dave's time there.
         { frames: ["images/ideo-justtrust-1.jpg", "images/ideo-justtrust-2.jpg", "images/ideo-justtrust-3.jpg"], every: 3,
           x: -1300, y: 300, w: 400, ratio: "1200:848", caption: "The Just Trust." }
