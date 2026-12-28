@@ -130,7 +130,8 @@ button { font: inherit; color: inherit; }
 
 .statement {
   margin: 0 0 26px;
-  font-size: clamp(25px, min(2.5vw, 4.4vh), 38px);
+  /* Tied to the width of the text block (--k), so the lines break in the same places at every window size. */
+  font-size: clamp(25px, min(calc(36px * var(--k, 1)), 4.4vh), 36px);
   font-weight: 500;
   line-height: 1.16;
   letter-spacing: -0.015em;

@@ -138,7 +138,7 @@ window.SITE = {
       id: "earnin",
       name: "EarnIn",
       // DRAFT line, taken from the EarnIn page on the old site. Check it.
-      line: "Led a ground-up rethink of the home screen and paycheck router in two design sprints.",
+      line: "Co-led a ground-up rethink of the home screen and paycheck router in two design sprints.",
       // Locked for the fun of it: the images show through a wash of the page colour and dodge the mouse.
       // Delete these two lines to show them plainly.
       locked: true,
@@ -174,13 +174,25 @@ window.SITE = {
     {
       id: "dschool",
       name: "Stanford d.school",
-      line: "Lectures at the d.school.",
+      line: "Lectured on designing preferred futures, and treated each session as a designed experience. Also taught at UC Berkeley, Rutgers Business School, Ashesi University, and the Shanghai Institute of Visual Arts.",
       tags: ["facilitation"],
       theme: "maroon",
       images: [
         { frames: ["images/dschool-talk-1.jpg", "images/dschool-talk-2.jpg"], every: 3,
-          x: 60, y: 620, w: 340, ratio: "16:9", caption: "" },
-        { src: "images/dschool-class.jpg", x: 150, y: 860, w: 230, ratio: "968:1100", caption: "" }
+          x: 60, y: 620, w: 340, ratio: "16:9", caption: "Lecturing on designing preferred futures." },
+        { src: "images/dschool-class.jpg", x: 150, y: 860, w: 230, ratio: "968:1100", caption: "Teaching." }
+      ]
+    },
+    {
+      // Not named in the partners sentence, so it is something to find on the board (bottom left).
+      id: "futureofus",
+      name: "Future of Us",
+      line: "Speculative portraits for Future of Us, a civic imagination festival in San Francisco marking the country's 250th anniversary. Each one centers a person and surrounds them with objects drawn from their hopes.",
+      tags: ["drawing"],
+      theme: "forest",
+      images: [
+        { frames: ["images/futureofus-1.jpg", "images/futureofus-2.jpg", "images/futureofus-3.jpg", "images/futureofus-4.jpg"], every: 2.8,
+          x: -1180, y: 680, w: 300, ratio: "3:4", caption: "Speculative portraits. Each person sits among objects drawn from their hopes." }
       ]
     }
   ],
