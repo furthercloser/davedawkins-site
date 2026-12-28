@@ -167,7 +167,8 @@ window.SITE = {
           x: -380, y: 560, w: 340, ratio: "600:338", caption: "" },
         // The Just Trust: IDEO.org work, from Dave's time there.
         { frames: ["images/ideo-justtrust-1.jpg", "images/ideo-justtrust-2.jpg", "images/ideo-justtrust-3.jpg"], every: 3,
-          x: -1300, y: 300, w: 400, ratio: "1200:848", caption: "The Just Trust." }
+          x: -1300, y: 300, w: 400, ratio: "1200:848",
+          caption: "The Just Trust. Directed the visual system and design language for their strategy to fund community safety models as alternatives to the criminal justice system." }
       ]
     },
     {
