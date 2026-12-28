@@ -62,9 +62,10 @@ window.SITE = {
 
   // dave:  the card that pops up on your name. `image` is the photo.
   // waymo: the car that drives under the word. `image` is the car, facing right.
+  //        `href` makes the word a link that opens in a new tab.
   eggs: {
     dave: { type: "card", image: "images/dave-portrait.jpg" },
-    waymo: { type: "drive", image: "images/waymo-car.png" }
+    waymo: { type: "drive", image: "images/waymo-car.png", href: "https://waymo.com/" }
   },
 
   /* ------------------------------------------------------------

@@ -367,8 +367,18 @@
 
   function eggWord(label, key) {
     var egg = (SITE.eggs || {})[key] || {};
-    var word = el("span", "word word-egg", label);
-    word.tabIndex = 0;
+    var word;
+    if (egg.href) {
+      // An egg with `href` is a real link (opens in a new tab) and still does its trick on hover.
+      word = el("a", "word word-egg word-link", label);
+      word.href = egg.href;
+      word.target = "_blank";
+      word.rel = "noopener";
+      word.draggable = false;
+    } else {
+      word = el("span", "word word-egg", label);
+      word.tabIndex = 0;
+    }
 
     if (egg.type === "drive") {
       if (egg.image) {
