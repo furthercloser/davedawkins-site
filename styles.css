@@ -1,0 +1,572 @@
+/*
+  Colours come from the combos in content.js. The four values below are only the
+  starting point (the "cream" combo). Registering them as colours lets the whole
+  page glide from one combo to the next instead of snapping.
+*/
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #F1EADB; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #47505A; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #6B4A2B; }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #F3D34A; }
+
+:root {
+  --muted: color-mix(in srgb, var(--ink) 62%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 20%, transparent);
+  --sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  transition: --paper 1.4s ease, --ink 1.4s ease, --accent 1.4s ease, --accent-ink 1.4s ease;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+button { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- top and bottom bars ---------- */
+
+.chrome { font-size: 14px; font-weight: 500; }
+
+.chrome-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.brand,
+.links a {
+  text-decoration: none;
+  background: var(--paper);
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: flex-end; }
+
+.links a:hover { background: var(--ink); color: var(--paper); }
+
+.hint,
+.recenter {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--paper);
+  padding: 5px 8px;
+  border-radius: 3px;
+}
+
+/* The first-visit cue: a small hand that swipes, sitting where "Back to center" appears later. */
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 16px;
+  transition: opacity 0.6s;
+}
+
+.hint[hidden] { display: none; }
+.hint.is-gone { opacity: 0; }
+
+.hand {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: swipe 1.7s ease-in-out infinite;
+}
+
+@keyframes swipe {
+  0%, 100% { transform: translateX(6px) rotate(7deg); }
+  50% { transform: translateX(-8px) rotate(-9deg); }
+}
+
+.recenter { border: 1px solid var(--ink); cursor: pointer; }
+.recenter:hover { background: var(--ink); color: var(--paper); }
+.recenter[hidden] { display: none; }
+
+/* Colour combo picker: one two-tone dot per combo. */
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  background: var(--paper);
+  border-radius: 999px;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.swatch:hover { transform: scale(1.25); }
+.swatch.is-active { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- the statement ---------- */
+
+.statement {
+  margin: 0 0 26px;
+  font-size: clamp(25px, min(2.5vw, 4.4vh), 38px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.word {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.1em;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+  letter-spacing: inherit;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.word-role:hover,
+.word-role.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 0.07em var(--accent);
+  text-decoration-color: transparent;
+}
+
+.word-egg {
+  display: inline-block;
+  cursor: help;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--ink);
+}
+
+/* The little car that drives under "Waymo". */
+.car {
+  position: absolute;
+  left: -1.1em;
+  bottom: -0.5em;
+  width: 1em;
+  height: 0.5em;
+  opacity: 0;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.car .wheel { stroke: var(--paper); stroke-width: 1.5; }
+
+.word-egg:hover .car,
+.word-egg:focus-visible .car {
+  animation: drive 1.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+@keyframes drive {
+  0% { left: -1.1em; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* When the car is a photo: bigger, and cropped to the car itself (the picture has empty space around it). */
+.car-photo {
+  left: -1.9em;
+  bottom: -0.22em;
+  width: 1.75em;
+  height: 0.8em;
+  overflow: hidden;
+}
+
+.car-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  -webkit-user-drag: none;
+}
+
+.word-egg:hover .car-photo,
+.word-egg:focus-visible .car-photo {
+  animation: drive-photo 2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+@keyframes drive-photo {
+  0% { left: -1.9em; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* The card that follows the cursor on "Dave Dawkins". Keeps its own colours in every combo. */
+.egg-card {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  width: 190px;
+  padding: 8px 8px 10px;
+  background: #FBF7EC;
+  box-shadow: 0 10px 30px rgba(30, 30, 30, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.egg-card.is-on { opacity: 1; }
+
+.egg-card img,
+.egg-card .ph { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+.egg-card .ph {
+  background-color: #E9E2D0;
+  background-image: repeating-linear-gradient(135deg, transparent 0 11px, rgba(71, 80, 90, 0.25) 11px 12px);
+  border: 1px solid rgba(71, 80, 90, 0.35);
+}
+
+.egg-card p {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #6A6F74;
+}
+
+/* ---------- the partners sentence ---------- */
+
+.partners {
+  margin: 0;
+  font-size: clamp(17px, min(1.45vw, 2.7vh), 21px);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.word-project {
+  color: var(--ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s, opacity 0.25s;
+}
+
+.word-project:hover,
+.word-project.is-lit {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 0.09em var(--accent);
+  text-decoration-color: transparent;
+}
+
+.word-project.is-dim { opacity: 0.35; }
+
+/* One line about whatever is being hovered. The space is held open so nothing jumps. */
+.detail {
+  margin: 18px 0 0;
+  min-height: 2.9em;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Something a partner said, shown under their line. */
+.quote {
+  display: block;
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+}
+
+.quote-text { display: block; }
+
+.quote-by {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- images and found objects ---------- */
+
+.piece { margin: 0; position: relative; transition: opacity 0.25s; }
+
+.piece .frame { position: relative; aspect-ratio: var(--ratio); }
+
+.piece.photo .frame { background: color-mix(in srgb, var(--ink) 10%, var(--paper)); }
+
+.piece img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+.piece.cutout img { object-fit: contain; }
+
+/* Several images taking turns in one spot (see `frames` in content.js). */
+.frame.flip img { position: absolute; inset: 0; opacity: 0; }
+.frame.flip img.is-on,
+.frame.flip.fade img.was-on { opacity: 1; }
+.frame.flip img.is-on { z-index: 1; }
+.frame.flip.fade img.is-on { animation: flip-in 0.7s ease; }
+
+@keyframes flip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Placeholders, shown until a real image is added. */
+.piece .ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  background-color: color-mix(in srgb, var(--ink) 9%, var(--paper));
+  background-image: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in srgb, var(--ink) 22%, transparent) 11px 12px);
+  border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+.piece.cutout .ph {
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  text-align: center;
+  background: none;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
+}
+
+.piece figcaption {
+  margin-top: 8px;
+  white-space: pre-line;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.piece figcaption b { font-weight: 600; }
+
+.piece.is-dim { opacity: 0.14; }
+
+/* ---------- work that is not public yet ---------- */
+
+.piece.locked .frame { overflow: hidden; }
+
+/* lockedHide: blur the image so nothing can be made out. Without it, the image shows through the wash. */
+.piece.locked.hide img { filter: blur(18px); transform: scale(1.15); }
+
+.lock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: color-mix(in srgb, var(--paper) 52%, transparent); /* a wash of the page colour */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lock svg {
+  width: 22px;
+  height: 22px;
+  padding: 8px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: var(--paper);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock span {
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+/* If someone does manage to click it, the lock shakes its head. */
+.piece.locked.is-nope .lock svg { animation: nope 0.4s ease-in-out; }
+
+@keyframes nope {
+  0%, 100% { transform: none; }
+  20%, 60% { transform: translateX(-4px) rotate(-8deg); }
+  40%, 80% { transform: translateX(4px) rotate(8deg); }
+}
+
+/* ============================================================
+   DESKTOP: a board you can drag and scroll in any direction
+   ============================================================ */
+
+@media (min-width: 821px) {
+  html, body { height: 100%; overflow: hidden; }
+
+  .chrome-top,
+  .chrome-bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .chrome-top { top: 0; }
+
+  /* Soft fade so images and text dissolve as they pass under the top and bottom bars. */
+  .chrome-top::before,
+  .chrome-bottom::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    height: 84px;
+    pointer-events: none;
+  }
+
+  .chrome-top::before { top: 0; background: linear-gradient(to bottom, var(--paper) 30%, transparent); }
+  .chrome-bottom::before { bottom: 0; height: 64px; background: linear-gradient(to top, var(--paper) 20%, transparent); }
+
+  .chrome-bottom {
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+  }
+
+  .chrome a,
+  .chrome button { pointer-events: auto; }
+
+  .viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .viewport.is-dragging { cursor: grabbing; }
+  .viewport.is-dragging .piece,
+  .viewport.is-dragging .center { pointer-events: none; }
+
+  .canvas { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform; }
+
+  .center {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(660px * var(--k, 1));
+    transform: translate(-50%, -50%);
+  }
+
+  /* The hover line hangs below the text block, so the block never moves however long the line is. */
+  .detail { position: absolute; left: 0; right: 0; top: 100%; min-height: 0; }
+
+  .piece {
+    position: absolute;
+    left: calc(var(--x) * var(--k, 1) * 1px);
+    top: calc(var(--y) * var(--k, 1) * 1px);
+    width: calc(var(--w) * var(--k, 1) * 1px);
+    transform: translate(calc(var(--dx, 0) * 1px), calc(var(--dy, 0) * 1px)) rotate(calc(var(--tilt, 0) * 1deg));
+  }
+
+  /* Found objects sit a layer above the work, so they can rest on its edges. */
+  .piece.object { z-index: 2; }
+
+  .piece figcaption {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: max(100%, 180px);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .piece:hover figcaption,
+  .piece.is-lit figcaption { opacity: 1; transform: none; }
+
+  /* Locked pieces dodge the pointer: glide away with a little overshoot, and stay on top while doing it. */
+  .piece.locked { transition: opacity 0.25s, transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+  .piece.locked.is-dodging { z-index: 3; }
+  /* No caption under a locked piece on desktop: the note is already on the piece itself. */
+  .piece.locked figcaption { display: none; }
+}
+
+/* ============================================================
+   PHONE: an ordinary page. Statement, list, then the images.
+   ============================================================ */
+
+@media (max-width: 820px) {
+  .chrome-top { padding: 16px 12px; }
+  .chrome-bottom { display: none; }
+
+  .center { padding: 28px 20px 8px; }
+
+  .statement { font-size: 27px; margin-bottom: 22px; }
+  .partners { font-size: 18px; }
+
+  .detail { min-height: 0; }
+
+  .pieces { padding: 36px 20px 64px; }
+
+  .piece { width: 84%; margin-bottom: 40px; }
+  .piece.object { width: 48%; }
+  .piece.object.cutout { width: 34%; }
+  .piece:nth-child(even) { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+  .word-egg:hover .car,
+  .word-egg:focus-visible .car { animation: none; left: 40%; opacity: 1; }
+  .hand { animation: none; }
+  .piece.locked.is-nope .lock svg { animation: none; }
+  .frame.flip.fade img.is-on { animation: none; }
+}
